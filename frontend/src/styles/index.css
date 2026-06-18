@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface: #0F172A;
+  --surface-light: #1E293B;
+  --surface-lighter: #334155;
+  --accent: #0D9488;
+  --accent-light: #14B8A6;
+  --accent-dark: #0F766E;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  background-color: var(--surface);
+  color: #e2e8f0;
+}
+
+body {
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  body {
+    overflow: auto;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--surface-lighter);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Monaco editor overrides */
+.monaco-editor .margin-view-overlays .line-numbers {
+  color: #475569 !important;
+}
+
+.monaco-editor .current-line ~ .line-numbers {
+  color: var(--accent) !important;
+  font-weight: 600 !important;
+}
+
+/* Accessibility: reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom active execution line highlight that scrolls natively with the Monaco Editor */
+.active-execution-line {
+  box-shadow: inset 4px 0 0 0 var(--accent) !important;
+  background: rgba(13, 148, 136, 0.08) !important;
+}
+
+/* Change mouse cursor pointer style during playback */
+.editor-playing .monaco-editor,
+.editor-playing .monaco-editor .view-lines,
+.editor-playing .monaco-editor .view-line,
+.editor-playing .monaco-editor .margin {
+  cursor: pointer !important;
+}
